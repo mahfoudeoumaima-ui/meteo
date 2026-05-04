@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Météo Vivante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══ CINEMATIC INTRO ══ -->
+<div id="intro-screen">
+  <canvas id="introCanvas"></canvas>
+  <div id="intro-brand">
+    <div id="intro-logo-text">MÉTÉO</div>
+    <div id="intro-tagline">le ciel vous parle</div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ══ -->
+<div id="app" class="app-hidden">
+
+  <!-- Living weather scene background -->
+  <div class="scene" id="scene">
+    <div class="sky" id="sky"></div>
+
+    <div class="sun-wrap" id="sunWrap">
+      <div class="sun-halo h3"></div>
+      <div class="sun-halo h2"></div>
+      <div class="sun-halo h1"></div>
+      <div class="sun-core"></div>
+      <div class="sun-rays" id="sunRays">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="clouds-layer" id="cloudsLayer">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <div class="cloud c4"></div>
+      <div class="cloud c5"></div>
+      <div class="cloud c6"></div>
+    </div>
+
+    <canvas class="rain-canvas" id="rainCanvas"></canvas>
+    <div class="lightning" id="lightning"></div>
+    <div class="fog" id="fog"></div>
+    <div class="scene-overlay"></div>
+  </div>
+
+  <!-- UI Layer -->
+  <div class="ui-content">
+
+    <header class="app-header">
+      <div class="brand">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="4" fill="white" opacity="0.9"/>
+          <line x1="10" y1="1" x2="10" y2="4.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="15.5" x2="10" y2="19" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="1" y1="10" x2="4.5" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="15.5" y1="10" x2="19" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="3.2" y1="3.2" x2="5.8" y2="5.8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="14.2" y1="14.2" x2="16.8" y2="16.8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="16.8" y1="3.2" x2="14.2" y2="5.8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="5.8" y1="14.2" x2="3.2" y2="16.8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        MÉTÉO VIVANTE
+      </div>
+      <div id="clock" class="clock"></div>
+    </header>
+
+    <main class="main-stage">
+      <div class="hero-text reveal-up" style="--d:0.1s">
+        <h1>Prévisions<br/><em>du ciel</em></h1>
+        <p>Découvrez le temps en temps réel partout dans le monde</p>
+      </div>
+
+      <div class="search-container reveal-up" style="--d:0.25s">
+        <div class="search-pill" id="searchPill">
+          <svg class="s-icon" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6">
+            <circle cx="10" cy="10" r="6.5"/>
+            <path d="m15 15 4 4" stroke-linecap="round"/>
+          </svg>
+          <input id="input" type="text" placeholder="Entrez le nom d'une ville…" autocomplete="off"/>
+          <button id="button" aria-label="Rechercher">
+            <svg viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10h12M11 5l5 5-5 5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="loadingDiv" class="loading-state hidden">
+        <div class="drop-loader">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p>Lecture du ciel…</p>
+      </div>
+
+      <div id="div" class="weather-card hidden"></div>
+    </main>
+
+    <footer class="app-footer">
+      <span>Données · OpenWeatherMap</span>
+      <span id="yr"></span>
+    </footer>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
